@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo de Memória</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, 100px);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .card {
+      width: 100px;
+      height: 100px;
+      background-color: gray;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎮 Jogo de Memória</h1>
+  <p>Encontre os pares!</p>
+
+  <div class="container" id="game"></div>
+
+  <script>
+    const cores = ["red", "blue", "green", "yellow"];
+    let cartas = [...cores, ...cores];
+    cartas.sort(() => 0.5 - Math.random());
+
+    let primeira = null;
+    let segunda = null;
+
+    const game = document.getElementById("game");
+
+    cartas.forEach((cor, index) => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+
+      card.addEventListener("click", () => {
+        if (card.style.backgroundColor) return;
+
+        card.style.backgroundColor = cor;
+
+        if (!primeira) {
+          primeira = { card, cor };
+        } else {
+          segunda = { card, cor };
+
+          if (primeira.cor === segunda.cor) {
+            primeira = null;
+            segunda = null;
+          } else {
+            setTimeout(() => {
+              primeira.card.style.backgroundColor = "gray";
+              segunda.card.style.backgroundColor = "gray";
+              primeira = null;
+              segunda = null;
+            }, 500);
+          }
+        }
+      });
+
+      game.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
